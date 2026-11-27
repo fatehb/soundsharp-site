@@ -22,7 +22,8 @@
       <h2>1. Information We Collect</h2>
       <p>Sound Sharp collects the following information when you use our app:</p>
       <ul>
-        <li>Account information: email address and display name (and the name Apple shares if you sign in with Apple)</li>
+        <li>Account information: email address and display name (and the name Apple or Google shares if you sign in with Apple or Google)</li>
+        <li>If you sign in with Google: your name, your email address and Google's ID for your account. Sound Sharp asks Google for nothing else and does not see your Google password, contacts, calendar or files.</li>
         <li>Profile photo, if you add one (from your camera or photo library)</li>
         <li>Audio recordings you make for analysis</li>
         <li>Transcripts, scores and feedback for your answers</li>
@@ -85,6 +86,7 @@
       <ul>
         <li><strong>Google Firebase</strong>: sign-in, data storage, server functions, and notifications on Android</li>
         <li><strong>Apple</strong>: Sign in with Apple and notifications on iPhone</li>
+        <li><strong>Google</strong>: Sign in with Google on iPhone (Google learns that you signed in to Sound Sharp)</li>
         <li><strong>RevenueCat</strong>: subscription management (your account ID and App Store purchase history)</li>
         <li><strong>Resend</strong>: sending sign-in code emails (your email address)</li>
         <li><strong>Sentry</strong>: crash and error reports (described above)</li>
@@ -106,7 +108,7 @@
       <h2>7. Data Retention</h2>
       <ul>
         <li>Your recordings, results and history are kept while your account is active</li>
-        <li>Deleting your account removes all of them, including your recordings, profile photo and sign-in records</li>
+        <li>Deleting your account removes all of them, including your recordings, profile photo and sign-in records. If you signed in with Google, Sound Sharp stays listed under your Google Account's third-party connections until you remove it there; it gives Sound Sharp no access once your account is deleted</li>
         <li>Transcripts are deleted from AssemblyAI once each analysis is done</li>
         <li>Voice measurements are kept with each result and deleted with your account</li>
         <li>The word of the day is cached for 24 hours</li>
