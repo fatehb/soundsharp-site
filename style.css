@@ -33,6 +33,11 @@ h1 {
   color: #475569;
   margin-bottom: 32px;
 }
+.store-badge {
+  display: inline-block;
+  margin: -12px 0 32px;
+}
+.store-badge img { display: block; }
 .section {
   background: #fff;
   border: 1px solid #e2e8f0;
