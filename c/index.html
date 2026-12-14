@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You've been challenged on Sound Sharp</title>
+  <meta name="description" content="Same question, one take each. The better answer wins.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="You've been challenged on Sound Sharp">
+  <meta property="og:description" content="Same question, one take each. The better answer wins.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="../">Sound Sharp</a>
+      <a href="../support">Support</a>
+      <a href="../privacy">Privacy</a>
+      <a href="../terms">Terms</a>
+    </nav>
+
+    <!--
+      The page a challenge link opens for someone who doesn't have the app
+      (feature 024). The link is https://soundsharp.app/c/?k=<code>&n=<name>&t=<topic>.
+      This page asks the server for nothing: the name and the topic are read
+      from the address and shown as plain text, and the code goes to the app,
+      which checks it after sign-in. It never shows a question, a score or any
+      answer.
+    -->
+    <h1 id="who">A friend has challenged you on Sound Sharp.</h1>
+    <p class="lead"><span id="topic" hidden></span>Same question, one take each. The better answer wins.</p>
+
+    <div id="play" hidden>
+      <p class="actions"><a class="button" id="open" href="../">Open in Sound Sharp</a></p>
+      <a class="store-badge" href="https://apps.apple.com/app/id6760634269"><img src="../app-store-badge.svg" alt="Get the app on the App Store" width="162" height="48"></a>
+      <div class="section">
+        <h2>Already installed it?</h2>
+        <p>Open this link again and tap Open in Sound Sharp.</p>
+      </div>
+    </div>
+
+    <div class="section" id="elsewhere" hidden>
+      <h2>Sound Sharp is on iPhone for now</h2>
+      <p>Open this link on an iPhone to play.</p>
+    </div>
+
+    <div class="section" id="broken" hidden>
+      <h2>This link isn't complete</h2>
+      <p>Ask your friend to send it again.</p>
+    </div>
+
+    <noscript>
+      <div class="section">
+        <p>Open this link on an iPhone that has Sound Sharp to play.</p>
+      </div>
+    </noscript>
+
+    <div class="footer">
+      &copy; 2026 Sound Sharp. All rights reserved.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TOPICS = {
+        "job-interview": "Job interview",
+        "elevator-pitch": "Elevator pitch",
+        "public-speaking": "Public speaking",
+        "difficult-conversations": "Difficult conversations",
+        "daily-life": "Daily life"
+      };
+      var query = new URLSearchParams(window.location.search);
+      var code = query.get("k") || "";
+      var show = function (id) { document.getElementById(id).hidden = false; };
+
+      // Only a whole code is passed on: 22 letters and digits
+      if (!/^[0-9A-Za-z]{22}$/.test(code)) {
+        show("broken");
+        return;
+      }
+
+      // The name is shown as plain text, never as markup, and cut to 20 characters
+      var name = Array.from((query.get("n") || "").replace(/\s+/g, " ").trim()).slice(0, 20).join("");
+      if (name) document.getElementById("who").textContent = name + " has challenged you on Sound Sharp.";
+
+      var topic = TOPICS[query.get("t") || ""];
+      if (topic) {
+        var line = document.getElementById("topic");
+        line.textContent = "Topic: " + topic + ". ";
+        line.hidden = false;
+      }
+
+      if (/iPhone|iPod/.test(window.navigator.userAgent)) {
+        document.getElementById("open").href = "soundsharp://c/" + code;
+        show("play");
+      } else {
+        show("elsewhere");
+      }
+    })();
+  </script>
+</body>
+</html>
