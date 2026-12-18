@@ -32,10 +32,14 @@
 
     <div id="play" hidden>
       <p class="actions"><a class="button" id="open" href="../">Open in Sound Sharp</a></p>
-      <a class="store-badge" href="https://apps.apple.com/app/id6760634269"><img src="../app-store-badge.svg" alt="Get the app on the App Store" width="162" height="48"></a>
       <div class="section">
-        <h2>Already installed it?</h2>
-        <p>Open this link again and tap Open in Sound Sharp.</p>
+        <h2>Don't have the app yet?</h2>
+        <ol>
+          <li>Get Sound Sharp from the App Store.</li>
+          <li>Come back to this message and tap the link again.</li>
+        </ol>
+        <a class="store-badge" id="store" href="https://apps.apple.com/app/id6760634269"><img src="../app-store-badge.svg" alt="Get the app on the App Store" width="162" height="48"></a>
+        <p id="copied" hidden>Link copied, in case you need it.</p>
       </div>
     </div>
 
@@ -92,6 +96,12 @@
 
       if (/iPhone|iPod/.test(window.navigator.userAgent)) {
         document.getElementById("open").href = "soundsharp://c/" + code;
+        // Going to the App Store: the challenge's own link (the code only, no name) is copied, so it can be pasted in the app
+        document.getElementById("store").addEventListener("click", function () {
+          try {
+            navigator.clipboard.writeText("https://soundsharp.app/c/?k=" + code).then(function () { show("copied"); }, function () {});
+          } catch (e) {}
+        });
         show("play");
       } else {
         show("elsewhere");
