@@ -1,0 +1,25 @@
+# This repo is public and everything on main is published: no keys, ever.
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+*serviceAccount*.json
+*service-account*.json
+GoogleService-Info.plist
+google-services.json
+Secrets.xcconfig
+
+# leftovers from tools
+node_modules/
+*.log
+*.ipa
+.claude/settings.local.json
+
+# macOS
+.DS_Store
